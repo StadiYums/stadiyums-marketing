@@ -3,7 +3,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Terms",
+  title: "Terms of Service",
+  description: "Terms of service for StadiYums in-seat stadium ordering platform.",
+  alternates: {
+    canonical: "/terms/",
+  },
 };
 
 export default function TermsPage() {

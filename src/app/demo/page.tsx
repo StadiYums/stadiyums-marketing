@@ -6,6 +6,14 @@ import { SiteHeader } from "@/components/SiteHeader";
 export const metadata: Metadata = {
   title: "Request a Product Demonstration",
   description: "Request a live product demonstration showing in-seat ordering and runner dispatch for your stadium.",
+  alternates: {
+    canonical: "/demo/",
+  },
+  openGraph: {
+    title: "Request a Product Demonstration — StadiYums",
+    description: "Request a live product demonstration showing in-seat ordering and runner dispatch for your stadium.",
+    url: "/demo/",
+  },
 };
 
 export default function DemoPage() {

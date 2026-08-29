@@ -3,7 +3,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Privacy",
+  title: "Privacy Policy",
+  description: "Privacy policy for StadiYums in-seat stadium ordering platform.",
+  alternates: {
+    canonical: "/privacy/",
+  },
 };
 
 export default function PrivacyPage() {
