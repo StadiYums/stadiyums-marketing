@@ -94,13 +94,10 @@ export function BowlExhibit({
     <figure className="relative flex h-full flex-col justify-between bg-green text-cream">
       {/* Exhibit Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/20 bg-green px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-block h-2 w-2 rounded-full bg-orange animate-pulse" />
-          <span className="font-display text-xs font-bold uppercase tracking-[0.16em] text-cream">
-            Live Delivery Routing Simulator
-          </span>
-        </div>
-        <span className="font-display text-xs font-semibold uppercase tracking-wider text-orange">
+        <span className="font-display text-xs font-bold uppercase tracking-[0.16em] text-cream">
+          Concourse Delivery Routing
+        </span>
+        <span className="font-display text-xs font-semibold uppercase tracking-wider text-cream/90">
           Stand 4 Concessions &rarr; Target Seat
         </span>
       </div>

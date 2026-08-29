@@ -23,10 +23,7 @@ export default function DemoPage() {
       <main id="main" className="bg-cream">
         <div className="mx-auto grid max-w-6xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="bg-navy px-4 py-16 text-cream sm:px-8 sm:py-20">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              Live Demonstration
-            </span>
-            <h1 className="font-display mt-3 text-[clamp(2.4rem,6vw,4.2rem)] font-semibold leading-[0.95] tracking-[-0.03em]">
+            <h1 className="font-display text-[clamp(2.4rem,6vw,4.2rem)] font-bold leading-[0.95] tracking-tight">
               Request a product demonstration.
             </h1>
             <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-[color:var(--muted-on-navy)]">

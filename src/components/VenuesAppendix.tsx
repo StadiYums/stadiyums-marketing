@@ -30,12 +30,9 @@ export function VenuesAppendix() {
         {/* Section Header */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              Stadium Compatibility
-            </span>
             <h2
               id="venues-heading"
-              className="font-display mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-navy"
+              className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-navy"
             >
               Built for stadiums with numbered seating.
             </h2>

@@ -49,12 +49,9 @@ export function OperatorLedger() {
         {/* Header */}
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              Platform Features
-            </span>
             <h2
               id="offerings-heading"
-              className="font-display mt-3 max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-navy"
+              className="font-display max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-navy"
             >
               Software for stadium concession operations.
             </h2>
@@ -72,10 +69,10 @@ export function OperatorLedger() {
               className="border border-line bg-cream p-6 transition-all hover:border-navy hover:shadow-xs flex flex-col justify-between"
             >
               <div>
-                <span className="bg-navy px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-widest text-cream">
+                <span className="font-display text-[11px] font-bold uppercase tracking-wider text-orange">
                   {item.tag}
                 </span>
-                <h3 className="font-display mt-4 text-xl font-bold tracking-tight text-navy">
+                <h3 className="font-display mt-2 text-xl font-bold uppercase tracking-wide text-navy">
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[color:var(--muted-on-cream)]">

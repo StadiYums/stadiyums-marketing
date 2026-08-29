@@ -6,12 +6,9 @@ export function ReplySection() {
       <div className="mx-auto grid max-w-6xl lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         {/* Left Navy Column */}
         <div className="bg-navy px-4 py-16 text-cream sm:px-8 sm:py-20">
-          <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-            Get in Touch
-          </span>
           <h2
             id="reply-heading"
-            className="font-display mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-cream"
+            className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-cream"
           >
             Launch in-seat ordering in your venue.
           </h2>

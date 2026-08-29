@@ -41,18 +41,15 @@ export function HowItWorks() {
         {/* Section Header */}
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              Operations Workflow
-            </span>
             <h2
               id="how-heading"
-              className="font-display mt-3 max-w-[18ch] text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-cream"
+              className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-cream"
             >
-              How StadiYums operates during games.
+              How In-Seat Fulfillment Operates.
             </h2>
           </div>
           <p className="max-w-md text-sm text-[color:var(--muted-on-navy)]">
-            A direct fulfillment workflow designed for stadium staff and existing concession equipment.
+            A software layer connecting fan smartphones, concession kitchens, and concourse runners.
           </p>
         </div>
 

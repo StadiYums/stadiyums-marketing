@@ -18,15 +18,9 @@ export function ProductOverview() {
       <div className="mx-auto grid max-w-6xl gap-0 lg:grid-cols-12">
         {/* Left Product Narrative */}
         <div className="border-b border-line px-4 py-12 sm:px-8 sm:py-16 lg:col-span-5 lg:border-b-0 lg:border-r">
-          <div className="flex items-center gap-2">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-orange">
-              In-Seat Fulfillment
-            </span>
-          </div>
-
           <h2
             id="product-heading"
-            className="font-display mt-4 text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-navy"
+            className="font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[0.95] tracking-tight text-navy"
           >
             Fans receive orders directly at their seat.
           </h2>
