@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0b1d33;
+  --navy-2: #132a47;
+  --navy-soft: #1e3a5f;
+  --orange: #fd490a;
+  --orange-2: #ff7440;
+  --green: #307c27;
+  --green-2: #3f9a33;
+  --cream: #f7f5f0;
+  --line: #e4e0d8;
+  --ink: #0b1d33;
+  --muted-on-cream: color-mix(in srgb, var(--navy) 62%, var(--cream));
+  --muted-on-navy: color-mix(in srgb, var(--cream) 72%, var(--navy));
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-soft: var(--navy-soft);
+  --color-orange: var(--orange);
+  --color-orange-2: var(--orange-2);
+  --color-green: var(--green);
+  --color-green-2: var(--green-2);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body), "Archivo", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* Custom themed scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--navy-soft);
+}
+
+.font-display {
+  font-family: var(--font-display), "Archivo Narrow", "Arial Narrow", sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic animated vendor route on SVG */
+.vendor-path {
+  stroke-dashoffset: 0;
+}
+
+.vendor-arrow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vendor-path-animated {
+    stroke-dasharray: 8 12;
+    animation: dash-flow 1.2s linear infinite;
+  }
+
+  .vendor-path-draw {
+    stroke-dashoffset: 1;
+    animation: draw-path 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  }
+
+  .vendor-arrow-animated {
+    opacity: 0;
+    animation: arrow-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+  }
+}
+
+@keyframes draw-path {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes arrow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.seat-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .seat-beacon-pulse {
+    animation: beacon-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes beacon-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
 }
