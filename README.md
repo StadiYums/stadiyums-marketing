@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StadiYums marketing
 
-## Getting Started
+Front-office deal-book site for stadium operators. Static Next.js export for GitHub Pages.
 
-First, run the development server:
+## Local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## HubSpot
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and set:
 
-## Learn More
+- `NEXT_PUBLIC_HUBSPOT_PORTAL_ID`
+- `NEXT_PUBLIC_HUBSPOT_FORM_ID`
+- optional `NEXT_PUBLIC_HUBSPOT_MEETINGS_URL`
 
-To learn more about Next.js, take a look at the following resources:
+The form uses HubSpot’s Forms API from the browser. Until those IDs exist, submit shows a connect-HubSpot notice — it will not fake a sent message.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+For GitHub Pages, add the same names as repository Actions secrets.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## GitHub Pages
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Repo Settings → Pages → Source: GitHub Actions.
+2. Push to `main`. The workflow builds with `GITHUB_PAGES=true` and `basePath` `/stadiyums-marketing`.
+3. Custom domain: drop `GITHUB_PAGES` (or stop setting it) and set `basePath` to `""` in `next.config.ts`.
