@@ -1,0 +1,34 @@
+{
+  "title": "Choose the composition",
+  "question": "Front-Office Deal Book is locked. Which first-viewport structure should we build?",
+  "options": [
+    {
+      "id": "comp-spread",
+      "label": "Opened spread",
+      "kicker": "SEEDED FROM THE SKETCH",
+      "thesis": "The AE sees a two-page deal book: offer on the left, seating-bowl exhibit on the right, orange reply in the spread.",
+      "viewport": "Navy masthead; cream split; green field plate with one lit seat and a vendor path; Request a demo on the left.",
+      "risk": "If the split collapses on mobile, the exhibit can fall below the fold.",
+      "hero": ".impeccable/mocks/comp-spread.png"
+    },
+    {
+      "id": "comp-folios",
+      "label": "Stacked folios",
+      "thesis": "Scroll is page-turns: navy cover, cream exhibit, perforated reply card.",
+      "viewport": "Full navy cover with orange tear-strip first; bowl exhibit second; form third.",
+      "risk": "The cover can stall as a dark hero and hide the mechanism.",
+      "hero": ".impeccable/mocks/comp-folios.png"
+    },
+    {
+      "id": "comp-memo",
+      "label": "Confidential memo",
+      "thesis": "One cream sheet: the bowl is the body of the memo; the perforated form is the close.",
+      "viewport": "Navy letterhead, green exhibit as the page, Request a demo fields along the perforation.",
+      "risk": "The form can feel like an afterthought if the plate eats the viewport.",
+      "hero": ".impeccable/mocks/comp-memo.png"
+    }
+  ],
+  "reroll": false,
+  "canon": false,
+  "steer": true
+}

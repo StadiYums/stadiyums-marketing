@@ -1,0 +1,72 @@
+{
+  "title": "Choose the visual world",
+  "question": "The roll assigned Front-Office Deal Book. Keep it, take an alternate, or re-roll. Palette stays the demo tokens either way. Neon night, phosphor terminal, and plankton wakes sit in the re-roll pool: they fight the pinned navy/cream/orange system or the operator desk.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Front-Office Deal Book",
+      "kicker": "THE ROLL",
+      "lineage": "Stadium sponsorship one-pager / confidential deal memo on a desk",
+      "thesis": "The site is the one-pager an AE already knows how to read, with the seat-to-vendor path as the exhibit.",
+      "palette": ["#0B1D33", "#F7F5F0", "#FD490A", "#307C27"],
+      "materials": ["cream cover stock", "navy foil masthead", "blaze reply strip", "green field plate"],
+      "viewport": "An opened cream one-pager: navy wordmark and orange reply card on the left, a green seating-bowl exhibit with one lit seat on the right.",
+      "risk": "Reads as generic B2B if the exhibit stays a claim instead of a drawn vendor path to a seat.",
+      "sketch": ".impeccable/sketches/assigned.png"
+    },
+    {
+      "id": "challenger-blue-note",
+      "label": "Hard-Crop Session Sleeve",
+      "lineage": "Blue Note session sleeves",
+      "thesis": "One hard-cropped aisle delivery, then a wide navy or blaze field carrying the name at an angle.",
+      "palette": ["#0B1D33", "#F7F5F0", "#FD490A", "#307C27"],
+      "materials": ["duotone print", "flat color band", "tight angled sans"],
+      "viewport": "Vendor-in-aisle photograph cropped to one corner; the rest is a flat navy band with StadiYums set off-axis and an orange ask.",
+      "case": "Fuses as graphic force; AE identification is weaker than a deal book they already open.",
+      "risk": "The crop becomes mood photography and the operator job disappears.",
+      "sketch": ".impeccable/sketches/challenger-blue-note.png",
+      "hero": "https://impeccable.style/worlds/cards/posters-covers-sleeves-blue-note-session-sleeve-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/posters-covers-sleeves-blue-note-session-sleeve.webp"
+    },
+    {
+      "id": "challenger-depot-blind",
+      "label": "Gameday Destination Blind",
+      "lineage": "Transit depot destination blinds / split-flap courses",
+      "thesis": "The mechanism is stacked courses that step: ordered, running, seated.",
+      "palette": ["#0B1D33", "#F7F5F0", "#FD490A", "#307C27"],
+      "materials": ["navy duck cloth", "blaze condensed legends", "cream calico prose"],
+      "viewport": "One fixed window of cloth courses mid-step, orange section legends, cream body, Request a demo as the inverted lead panel.",
+      "case": "Wins product clarity; loses the desk ritual the AE actually sits in.",
+      "risk": "Looks like a transit toy if the courses do not name seats and vendors.",
+      "sketch": ".impeccable/sketches/challenger-depot-blind.png",
+      "hero": "https://impeccable.style/worlds/cards/operate-c-depot-blind-courses-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/operate-c-depot-blind-courses.webp"
+    },
+    {
+      "id": "challenger-crease",
+      "label": "Ticket Crease Bowl",
+      "lineage": "Deployable curved-crease paper shells",
+      "thesis": "Cream ticket stock lifts along one navy arc and locks into the seating bowl.",
+      "palette": ["#0B1D33", "#F7F5F0", "#FD490A", "#307C27"],
+      "materials": ["cream cotton stock", "navy compass crease", "orange seat mark"],
+      "viewport": "A cream disc lifting into a saddle-bowl; one orange seat on the ridge; wordmark on the flat remainder.",
+      "case": "Fuses poorly as origami; operators do not identify with compass-arc paper sculpture.",
+      "risk": "Pretty geometry that never says food, vendor, or demo.",
+      "sketch": ".impeccable/sketches/challenger-crease.png",
+      "hero": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-curved-crease-shell-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/paper-folds-pleats-deployable-curved-crease-shell.webp"
+    }
+  ],
+  "reroll": true,
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "Night-game hero, phone mock, three how-it-works steps — executed at full craft, no irony.",
+    "palette": ["#0B1D33", "#F7F5F0", "#FD490A", "#307C27"],
+    "materials": ["stadium photography", "device frame", "equal card grid"],
+    "viewport": "Full-bleed park at night, phone in the lower third, three equal steps, orange Request a demo.",
+    "risk": "Indistinguishable from StadiumRunner and every sports-tech landing.",
+    "sketch": ".impeccable/sketches/canon.png"
+  },
+  "steer": true
+}
