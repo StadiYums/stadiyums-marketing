@@ -2,6 +2,7 @@ import { Features } from "@/components/Features";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { PosStrip } from "@/components/PosStrip";
+import { Promises } from "@/components/Promises";
 import { ReplySection } from "@/components/ReplyFolio";
 import { SeatRouting } from "@/components/SeatRouting";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -18,6 +19,7 @@ export default function Home() {
         <HowItWorks />
         <SeatRouting />
         <Features />
+        <Promises />
         <VenuesAppendix />
         <ReplySection />
       </main>
