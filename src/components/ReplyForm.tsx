@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useId, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { ArrowIcon } from "./ArrowIcon";
 import { hubspot, hubspotConfigured, site } from "@/lib/site";
 
@@ -22,6 +22,15 @@ export function ReplyForm({ compact = false }: { compact?: boolean }) {
   const [message, setMessage] = useState("");
 
   const [mailtoLink, setMailtoLink] = useState("");
+  const venueRef = useRef<HTMLInputElement>(null);
+
+  // Prefill the venue typed into the homepage search bar (/demo/?venue=...)
+  useEffect(() => {
+    const venue = new URLSearchParams(window.location.search).get("venue")?.trim();
+    if (venue && venueRef.current && !venueRef.current.value) {
+      venueRef.current.value = venue;
+    }
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -144,7 +153,7 @@ export function ReplyForm({ compact = false }: { compact?: boolean }) {
       <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
         <Field id={`${formId}-name`} name="name" label="Your name" autoComplete="name" required placeholder="Alex Morgan" />
         <Field id={`${formId}-email`} name="email" label="Work email" type="email" autoComplete="email" required placeholder="alex@ballparkops.com" />
-        <Field id={`${formId}-venue`} name="venue" label="Stadium or venue" autoComplete="organization" required placeholder="Chukchansi Park" />
+        <Field id={`${formId}-venue`} name="venue" label="Stadium or venue" autoComplete="organization" required placeholder="Chukchansi Park" inputRef={venueRef} />
         <Field id={`${formId}-role`} name="role" label="Job title" autoComplete="organization-title" placeholder="Director of Concessions" />
         <Field id={`${formId}-sport`} name="sport" label="Primary sport" placeholder="Baseball, Soccer, Multi-Sport" />
         <Field id={`${formId}-size`} name="size" label="Seating capacity" placeholder="10,500 seats" />
@@ -208,6 +217,7 @@ function Field({
   required,
   placeholder,
   className = "",
+  inputRef,
 }: {
   id: string;
   name: string;
@@ -217,6 +227,7 @@ function Field({
   required?: boolean;
   placeholder?: string;
   className?: string;
+  inputRef?: React.Ref<HTMLInputElement>;
 }) {
   return (
     <label className={`grid gap-2 ${className}`} htmlFor={id}>
@@ -225,6 +236,7 @@ function Field({
         {required ? <span className="text-orange-deep"> *</span> : null}
       </span>
       <input
+        ref={inputRef}
         id={id}
         name={name}
         type={type}
