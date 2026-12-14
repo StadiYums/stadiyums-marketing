@@ -1,4 +1,4 @@
-import { DealSpread } from "@/components/DealSpread";
+import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { OperatorLedger } from "@/components/OperatorLedger";
 import { ProductOverview } from "@/components/ProductFolio";
@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="main">
-        <DealSpread />
+        <Hero />
         <ProductOverview />
         <HowItWorks />
         <OperatorLedger />
@@ -23,4 +23,3 @@ export default function Home() {
     </>
   );
 }
-
