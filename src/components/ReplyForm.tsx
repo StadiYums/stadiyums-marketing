@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useId, useState } from "react";
+import { FormEvent, useEffect, useId, useRef, useState } from "react";
 import { ArrowIcon } from "./ArrowIcon";
 import { hubspot, hubspotConfigured, site } from "@/lib/site";
 
@@ -22,6 +22,15 @@ export function ReplyForm({ compact = false }: { compact?: boolean }) {
   const [message, setMessage] = useState("");
 
   const [mailtoLink, setMailtoLink] = useState("");
+  const venueRef = useRef<HTMLInputElement>(null);
+
+  // Prefill the venue typed into the homepage search bar (/demo/?venue=...)
+  useEffect(() => {
+    const venue = new URLSearchParams(window.location.search).get("venue")?.trim();
+    if (venue && venueRef.current && !venueRef.current.value) {
+      venueRef.current.value = venue;
+    }
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -120,36 +129,35 @@ export function ReplyForm({ compact = false }: { compact?: boolean }) {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-6">
       {/* Venue Type Selector */}
-      <div>
-        <label className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-navy">
-          Venue Type
-        </label>
-        <div className="mt-2.5 flex flex-wrap gap-2">
+      <fieldset>
+        <legend className="text-sm font-bold text-navy">Venue type</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
           {VENUE_TYPES.map((type) => (
             <button
               key={type}
               type="button"
               onClick={() => setSelectedVenueType(type)}
-              className={`font-display px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              aria-pressed={selectedVenueType === type}
+              className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm transition-colors ${
                 selectedVenueType === type
-                  ? "bg-navy text-cream shadow-xs"
-                  : "border border-line bg-cream text-navy hover:border-navy"
+                  ? "border-navy bg-navy font-bold text-white"
+                  : "border-line-strong bg-paper font-semibold text-navy hover:border-navy"
               }`}
             >
               {type}
             </button>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      <div className={`grid gap-5 ${compact ? "" : "sm:grid-cols-2"}`}>
-        <Field id={`${formId}-name`} name="name" label="Your Name" autoComplete="name" required placeholder="Alex Morgan" />
-        <Field id={`${formId}-email`} name="email" label="Work Email" type="email" autoComplete="email" required placeholder="alex@ballparkops.com" />
-        <Field id={`${formId}-venue`} name="venue" label="Stadium / Venue Name" autoComplete="organization" required placeholder="e.g. Chukchansi Park" />
-        <Field id={`${formId}-role`} name="role" label="Job Title" autoComplete="organization-title" placeholder="Director of Concessions" />
-        <Field id={`${formId}-sport`} name="sport" label="Primary Sport" placeholder="Baseball, Soccer, Multi-Sport" />
-        <Field id={`${formId}-size`} name="size" label="Approx. Seating Capacity" placeholder="e.g. 10,500 seats" />
-        <Field id={`${formId}-phone`} name="phone" label="Phone Number (Optional)" type="tel" autoComplete="tel" className="sm:col-span-2" placeholder="(555) 000-0000" />
+      <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
+        <Field id={`${formId}-name`} name="name" label="Your name" autoComplete="name" required placeholder="Alex Morgan" />
+        <Field id={`${formId}-email`} name="email" label="Work email" type="email" autoComplete="email" required placeholder="alex@ballparkops.com" />
+        <Field id={`${formId}-venue`} name="venue" label="Stadium or venue" autoComplete="organization" required placeholder="Chukchansi Park" inputRef={venueRef} />
+        <Field id={`${formId}-role`} name="role" label="Job title" autoComplete="organization-title" placeholder="Director of Concessions" />
+        <Field id={`${formId}-sport`} name="sport" label="Primary sport" placeholder="Baseball, Soccer, Multi-Sport" />
+        <Field id={`${formId}-size`} name="size" label="Seating capacity" placeholder="10,500 seats" />
+        <Field id={`${formId}-phone`} name="phone" label="Phone (optional)" type="tel" autoComplete="tel" className="sm:col-span-2" placeholder="(555) 000-0000" />
       </div>
 
       {message ? (
@@ -157,10 +165,10 @@ export function ReplyForm({ compact = false }: { compact?: boolean }) {
           role="status"
           className={
             status === "success"
-              ? "border-l-4 border-green bg-green/10 p-4 text-xs font-medium text-navy space-y-3"
+              ? "space-y-3 rounded-2xl bg-green/10 p-4 text-sm font-medium text-navy"
               : status === "unconfigured"
-                ? "border border-dashed border-navy bg-navy/5 p-3.5 text-xs text-navy"
-                : "border-l-4 border-orange bg-orange/10 p-3.5 text-xs font-medium text-navy"
+                ? "rounded-2xl border border-dashed border-navy bg-surface p-4 text-sm text-navy"
+                : "rounded-2xl bg-orange-tint p-4 text-sm font-semibold text-navy"
           }
         >
           <p>{message}</p>
@@ -168,9 +176,9 @@ export function ReplyForm({ compact = false }: { compact?: boolean }) {
             <div>
               <a
                 href={mailtoLink}
-                className="inline-flex items-center gap-2 bg-navy px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-cream hover:bg-navy-2 transition-colors"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-bold text-white transition-colors hover:bg-navy-2"
               >
-                <span>Open Email App Now &rarr;</span>
+                <span>Open email app now →</span>
               </a>
             </div>
           ) : null}
@@ -180,19 +188,19 @@ export function ReplyForm({ compact = false }: { compact?: boolean }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="group inline-flex items-center justify-between bg-orange px-6 py-4 font-display text-sm font-semibold uppercase tracking-[0.16em] text-navy transition-all hover:bg-orange-2 disabled:opacity-60 cursor-pointer"
+        className="group inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-full bg-orange px-6 text-base font-bold text-navy transition-colors hover:bg-orange-2 disabled:opacity-60"
       >
-        <span>{status === "submitting" ? "Preparing Email Request…" : "Request a Product Demonstration"}</span>
+        <span>{status === "submitting" ? "Preparing your request…" : "Request my demo"}</span>
         <span className="transition-transform duration-150 group-hover:translate-x-1">
           <ArrowIcon />
         </span>
       </button>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-[color:var(--muted-on-cream)]">
-        <span>Connects directly with founders Marco & Alex.</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+        <span>Goes straight to founders Marco and Alex.</span>
         {hubspot.meetingsUrl ? (
-          <a href={hubspot.meetingsUrl} className="font-semibold text-navy underline decoration-orange underline-offset-4 hover:text-orange">
-            Direct Calendar Booking &rarr;
+          <a href={hubspot.meetingsUrl} className="font-bold text-orange-deep hover:underline">
+            Book a time directly →
           </a>
         ) : null}
       </div>
@@ -209,6 +217,7 @@ function Field({
   required,
   placeholder,
   className = "",
+  inputRef,
 }: {
   id: string;
   name: string;
@@ -218,21 +227,23 @@ function Field({
   required?: boolean;
   placeholder?: string;
   className?: string;
+  inputRef?: React.Ref<HTMLInputElement>;
 }) {
   return (
     <label className={`grid gap-2 ${className}`} htmlFor={id}>
-      <span className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-navy">
+      <span className="text-sm font-bold text-navy">
         {label}
-        {required ? <span className="text-orange"> *</span> : null}
+        {required ? <span className="text-orange-deep"> *</span> : null}
       </span>
       <input
+        ref={inputRef}
         id={id}
         name={name}
         type={type}
         autoComplete={autoComplete}
         required={required}
         placeholder={placeholder}
-        className="border-0 border-b border-navy bg-transparent py-2.5 text-base text-navy placeholder:text-navy/35 focus:border-b-2 focus:border-orange focus:outline-none transition-colors"
+        className="h-13 rounded-[14px] border border-line bg-surface px-4 text-base font-medium text-navy transition-colors placeholder:text-[#6B7380] focus:border-orange focus:bg-paper focus:outline-none"
       />
     </label>
   );
