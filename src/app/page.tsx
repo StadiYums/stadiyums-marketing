@@ -1,6 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { OperatorLedger } from "@/components/OperatorLedger";
+import { PosStrip } from "@/components/PosStrip";
 import { ProductOverview } from "@/components/ProductFolio";
 import { ReplySection } from "@/components/ReplyFolio";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -13,6 +14,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
+        <PosStrip />
         <ProductOverview />
         <HowItWorks />
         <OperatorLedger />
