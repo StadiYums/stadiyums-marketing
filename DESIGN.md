@@ -1,165 +1,127 @@
 ---
 name: StadiYums
-description: Front-office deal book for in-seat stadium ordering.
+description: App-style marketing site for in-seat stadium ordering.
 colors:
   navy: "#0B1D33"
   navy-2: "#132A47"
   navy-soft: "#1E3A5F"
   orange: "#FD490A"
   orange-2: "#FF7440"
+  orange-deep: "#B8330A"
+  orange-tint: "#FFF0E8"
   green: "#307C27"
-  green-2: "#3F9A33"
-  cream: "#F7F5F0"
-  line: "#E4E0D8"
+  paper: "#FFFFFF"
+  surface: "#F5F5F7"
+  line: "#E7E8EC"
+  line-strong: "#D5D8DF"
+  muted: "#4A5568"
   ink: "#0B1D33"
 typography:
   display:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.75rem, 8vw, 5.25rem)"
-    fontWeight: 600
-    lineHeight: 0.92
-    letterSpacing: "-0.03em"
+    fontFamily: "Figtree, Helvetica Neue, sans-serif"
+    fontSize: "clamp(2.75rem, 6.4vw, 5rem)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.045em"
   headline:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "clamp(2rem, 4vw, 3.25rem)"
-    fontWeight: 600
-    lineHeight: 0.95
-    letterSpacing: "-0.03em"
+    fontFamily: "Figtree, Helvetica Neue, sans-serif"
+    fontSize: "clamp(2.25rem, 4.6vw, 3.75rem)"
+    fontWeight: 800
+    lineHeight: 1.03
+    letterSpacing: "-0.04em"
   title:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
+    fontFamily: "Figtree, Helvetica Neue, sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "normal"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
   body:
-    fontFamily: "Archivo, Helvetica Neue, sans-serif"
+    fontFamily: "Figtree, Helvetica Neue, sans-serif"
     fontSize: "1.125rem"
     fontWeight: 400
-    lineHeight: 1.75
+    lineHeight: 1.65
     letterSpacing: "normal"
-  label:
-    fontFamily: "Archivo Narrow, Arial Narrow, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.16em"
+  mono:
+    fontFamily: "JetBrains Mono, monospace"
+    fontWeight: 700
 rounded:
-  none: "0px"
-spacing:
-  sheet: "32px"
-  folio: "56px"
-  spread: "64px"
+  chip: "999px"
+  field: "14px"
+  card: "28px"
+  panel: "40px"
 components:
   button-primary:
     backgroundColor: "{colors.orange}"
     textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "16px 20px"
-  button-primary-hover:
-    backgroundColor: "{colors.orange-2}"
-    textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-  masthead:
+    rounded: "{rounded.chip}"
+  button-dark:
     backgroundColor: "{colors.navy}"
-    textColor: "{colors.cream}"
-    height: "64px"
-  field-plate:
-    backgroundColor: "{colors.green}"
-    textColor: "{colors.cream}"
-    rounded: "{rounded.none}"
-  input-rule:
-    backgroundColor: "transparent"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.chip}"
+  input:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.navy}"
-    rounded: "{rounded.none}"
-    padding: "8px 0"
+    rounded: "{rounded.field}"
+    height: "52px"
 ---
 
 # Design System: StadiYums
 
 ## Overview
 
-**Creative North Star: "Front-Office Deal Book"**
+**Creative North Star: "The concession app, explained"**
 
-The marketing site is a sponsorship one-pager opened on a desk: cream stock, navy letterhead, a blaze reply strip, and a green field plate that carries the seating-bowl exhibit. It is print logic on a screen, not a sports-tech landing with a phone mock and three cards.
+The site reads like a consumer food delivery splash page aimed at venue operators: white ground, bold rounded type, one confident orange, and the product shown as real app UI (fan menu, kitchen ticket, runner queue, seat map). The buyer should feel they are looking at modern software their fans would actually use.
 
-Personality is operator-facing and specific. Density varies like folios in a bound book — a tight spread, then a quieter prospectus page, then a navy run sheet, then a perforated reply. The product demo at demo.stadiyums.shop is the same object (shared palette); this site does not invent a second brand.
+Fonts are self-hosted from npm (`@fontsource-variable/*`) through `next/font/local`, so builds never call Google Fonts.
 
-**Key Characteristics:**
-- Cream sheet + navy mast, never a night-game hero
-- Square corners, hairline rules, dashed perforation
-- Orange is the reply action, with navy type on the blaze
-- Green is only the field plate / in-play
-- Condensed grotesque display (Archivo Narrow)
+**Key characteristics**
+- White pages with soft gray (`surface`) bands; navy only for the promises band, runner UI and footer
+- Large rounded cards and pill buttons
+- Product UI as the imagery: phone mockup, ticket, queue, interactive seat map
+- One orange, used for the main action and the hero panel
 
 ## Colors
 
-Desk light on printed stock. Full palette, four named roles.
+The brand hexes (navy, orange, green) stay locked to the product demo at demo.stadiyums.shop. Neutral surfaces are app-style whites and grays.
 
-### Primary
-- **Letterhead Navy** (#0B1D33): Mast, ink, how-it-works folio, reply intro. Identity chrome.
-- **Blaze** (#FD490A): Request-a-demo bars only. Navy type sits on it.
-- **Field Green** (#307C27): Exhibit plate and grass. Not a generic success chip.
-
-### Neutral
-- **Cover Stock** (#F7F5F0): Page ground.
-- **Rule** (#E4E0D8): Folio edges.
-- **Raised Navy** (#132A47 / #1E3A5F): Deeper navy surfaces if a plate stacks.
-- **Blaze Lift** (#FF7440): Hover on the reply bar.
-- **In-play Green** (#3F9A33): Field interior in the bowl diagram.
-
-### Named Rules
-**The Plate Rule.** Green is an exhibit, not an accent sprinkle. **The Reply Rule.** Orange owns the ask; it does not tint headings.
-
-Secondary text on cream is navy mixed toward cream (~62%), never gray `#6B7280`.
+- **Navy** (#0B1D33): all headings and primary text, dark buttons, footer.
+- **Orange** (#FD490A): primary button and the hero/demo panels. Text on orange is navy, except display-size headings, which may be white.
+- **Orange deep** (#B8330A): orange text on white (links, chips). Plain orange fails contrast at body sizes.
+- **Orange tint** (#FFF0E8): icon tiles and venue chips.
+- **Muted** (#4A5568): secondary text on white and surface.
+- **Green** (#307C27): checkmarks and "printed" or done states only.
 
 ## Typography
 
-**Display Font:** Archivo Narrow  
-**Body Font:** Archivo
+**Figtree** for everything, with heavy weights (800) and tight tracking for headings. **JetBrains Mono** only for seat codes and ticket text (`108 · G · 12`).
 
-Condensed grotesque as deal-memo display; Archivo as the prospectus body. No serif editorial, no Inter, no Geist.
-
-### Hierarchy
-- **Display** (600, clamp 2.75–5.25rem, 0.92 / -0.03em): First-viewport offer.
-- **Headline** (600, clamp 2–3.25rem): Folio titles.
-- **Title** (600, 1.5rem): Subheads inside a folio.
-- **Body** (400, 1.125rem / 1.75): Pitch copy, max ~42–48ch.
-- **Label** (600, 0.75rem, 0.16em uppercase): Form labels, ticket chrome.
-
-### Named Rules
-**The No-Eyebrow Rule.** Headings carry their own weight. Sequence numbers (01 / 02 / 03) appear only when they are the run order.
+Headings carry their own weight. No eyebrow or kicker labels above them, and no 01 / 02 / 03 step numbers: sequences are joined by arrows.
 
 ## Layout
 
-Max width 72rem. First viewport is a two-column spread (offer | field plate) that stacks on small screens, offer first. Later folios split 5/7 or 1/1. Header is a 56–64px navy mast; mobile adds a horizontal section strip. Spacing: more above a heading than below it. Vertical folio padding ~3.5–5rem.
+Max width 77.5rem with 20–32px gutters. Sections alternate white and `surface`. Section padding 5–7rem. Grids collapse to one column on phones; step arrows rotate to point down.
 
-## Elevation & Depth
+## Shapes & Depth
 
-Flat print. No drop shadows. Depth is stock vs plate vs ink: cream sheet, green plate, navy folio, hairline and dashed rules. The vendor path draws (stroke-dashoffset) as the one authored motion; it is fully visible when reduced-motion is set.
-
-## Shapes
-
-Radius is 0. Reply bars, inputs, and plates are rectangular. Inputs are bottom-ruled, not boxed. The bowl is authored SVG (arcs, diamond, concession block, dashed path, blaze seat).
+Cards 28px radius, panels 40px, inputs 14px, buttons and chips fully rounded. Soft, low-opacity shadows only on floating UI (phone, cards over the hero panel, map card).
 
 ## Components
 
-- **Masthead:** Navy, cream wordmark, muted links, blaze request button with navy type.
-- **Reply bar:** Full-width blaze, label + arrow, navy type.
-- **Field plate:** Green, cream diagram, caption on a cream/25 rule.
-- **Order ticket:** Cream panel, navy border, dashed stub, labeled synthetic.
-- **Run sheet:** Navy folio, orange sequence marks, cream titles.
-- **Form:** Ruled fields, blaze submit; HubSpot Forms API when IDs exist; otherwise an honest connect notice.
+- **Header:** sticky white bar, wordmark, muted links, gray "Live demo" pill, orange "Get a demo" pill.
+- **Venue search bar:** rounded bar in the hero; submits to `/demo/?venue=…`, which prefills the form.
+- **Phone mockup:** illustrative fan menu with sample items and prices.
+- **Seat map:** authored SVG with a selectable section and an animated runner route (static when reduced motion is on). Labeled as a sample layout.
+- **Demo form:** HubSpot Forms API when IDs exist, plus a mailto to the founders; never fakes a sent message.
 
 ## Do's and Don'ts
 
 **Do**
-- Keep the spread: offer left, exhibit right, at the first viewport
-- Label synthetic tickets and the demo venue (Chukchansi is a demo)
-- Draw the vendor path; don’t describe it in three icon cards
-- Use navy type on blaze for contrast
+- Show the product as UI, and label sample data as illustrative
+- Use navy text on orange buttons
+- Keep Chukchansi Park labeled as a demo venue
 
 **Don't**
-- Night-game photography, phone mockups, app-store badges
-- Partner logos, revenue stats, testimonials
-- Gray body text, gradient type, glass, rounded SaaS cards
-- Fake “message sent” when HubSpot is not connected
+- Partner logos, revenue stats, testimonials or customer counts we can't back up
+- Eyebrow labels, sequence numbers, gradient washes, left-border cards, emoji
+- Orange body text on white (use orange-deep)
