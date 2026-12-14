@@ -6,14 +6,14 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-navy">Page Not Found</h1>
-        <p className="mt-6 text-lg text-[color:var(--muted-on-cream)]">The requested page does not exist or has moved.</p>
+      <main id="main" className="mx-auto max-w-3xl px-5 py-24 sm:px-8">
+        <h1 className="text-5xl font-extrabold tracking-[-0.04em] text-navy">Page not found</h1>
+        <p className="mt-6 text-lg text-muted">The requested page does not exist or has moved.</p>
         <Link
           href="/"
-          className="mt-10 inline-flex bg-orange px-5 py-3 font-display text-sm font-semibold uppercase tracking-[0.14em] text-navy hover:bg-orange-2"
+          className="mt-10 inline-flex min-h-12 items-center rounded-full bg-orange px-6 font-bold text-navy transition-colors hover:bg-orange-2"
         >
-          Return to Homepage
+          Back to the homepage
         </Link>
       </main>
       <SiteFooter />

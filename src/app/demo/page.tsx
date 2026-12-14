@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CheckIcon } from "@/components/icons";
 import { ReplyForm } from "@/components/ReplyForm";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -20,29 +21,32 @@ export default function DemoPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main" className="bg-cream">
-        <div className="mx-auto grid max-w-6xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="bg-navy px-4 py-16 text-cream sm:px-8 sm:py-20">
-            <h1 className="font-display text-[clamp(2.4rem,6vw,4.2rem)] font-bold leading-[0.95] tracking-tight">
-              Request a product demonstration.
+      <main id="main" className="px-5 py-12 sm:px-8 sm:py-20">
+        <div className="mx-auto grid max-w-[73.5rem] overflow-hidden rounded-[40px] border border-line lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <div className="flex flex-col bg-orange px-8 py-12 text-navy sm:px-12 sm:py-14">
+            <h1 className="text-[clamp(2.5rem,5vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-white">
+              Get a demo for your venue.
             </h1>
-            <p className="mt-6 max-w-[38ch] text-lg leading-relaxed text-[color:var(--muted-on-navy)]">
-              Enter your stadium name, seating capacity, and current point-of-sale system. We will schedule a live
-              demonstration showing in-seat ordering and runner dispatch in your venue.
+            <p className="mt-5 text-lg font-semibold leading-relaxed">
+              Tell us about your stadium. We&apos;ll schedule a live demo of in-seat ordering and runner dispatch,
+              set up with your seating map, kitchen stations and runner routes.
             </p>
-
-            <div className="mt-10 space-y-4 border-t border-cream/20 pt-6 text-xs text-[color:var(--muted-on-navy)]">
-              <div className="flex items-center gap-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-                <span>No permanent hardware installation required</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="h-1.5 w-1.5 rounded-full bg-orange" />
-                <span>Custom runner routing configured for your stadium</span>
-              </div>
-            </div>
+            <ul className="mt-auto space-y-3 pt-10 font-semibold">
+              <li className="flex items-center gap-2.5">
+                <CheckIcon className="h-5 w-5 shrink-0" />
+                No permanent hardware installation
+              </li>
+              <li className="flex items-center gap-2.5">
+                <CheckIcon className="h-5 w-5 shrink-0" />
+                Runner routing set up for your stadium
+              </li>
+              <li className="flex items-center gap-2.5">
+                <CheckIcon className="h-5 w-5 shrink-0" />
+                You talk directly with founders Marco and Alex
+              </li>
+            </ul>
           </div>
-          <div className="px-4 py-16 sm:px-8 sm:py-20">
+          <div className="bg-paper px-6 py-10 sm:px-12 sm:py-12">
             <ReplyForm />
           </div>
         </div>
@@ -51,5 +55,3 @@ export default function DemoPage() {
     </>
   );
 }
-
-
