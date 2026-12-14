@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  /* Brand tokens, locked to the product demo (demo.stadiyums.shop) */
   --navy: #0b1d33;
   --navy-2: #132a47;
   --navy-soft: #1e3a5f;
@@ -9,10 +10,23 @@
   --green: #307c27;
   --green-2: #3f9a33;
   --cream: #f7f5f0;
-  --line: #e4e0d8;
   --ink: #0b1d33;
-  --muted-on-cream: color-mix(in srgb, var(--navy) 62%, var(--cream));
-  --muted-on-navy: color-mix(in srgb, var(--cream) 72%, var(--navy));
+
+  /* App-style surfaces */
+  --paper: #ffffff;
+  --surface: #f5f5f7;
+  --line: #e7e8ec;
+  --line-strong: #d5d8df;
+  --muted: #4a5568;
+  --orange-deep: #b8330a;
+  --orange-tint: #fff0e8;
+  --orange-ring: #ff6a2e;
+  --grass: #3fa866;
+  --dirt: #d9a066;
+
+  /* Kept for legal and utility pages */
+  --muted-on-cream: var(--muted);
+  --muted-on-navy: #b9c3d1;
 }
 
 @theme inline {
@@ -21,17 +35,28 @@
   --color-navy-soft: var(--navy-soft);
   --color-orange: var(--orange);
   --color-orange-2: var(--orange-2);
+  --color-orange-deep: var(--orange-deep);
+  --color-orange-tint: var(--orange-tint);
+  --color-orange-ring: var(--orange-ring);
   --color-green: var(--green);
   --color-green-2: var(--green-2);
   --color-cream: var(--cream);
-  --color-line: var(--line);
   --color-ink: var(--ink);
-  --font-display: var(--font-display);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-on-navy: var(--muted-on-navy);
+  --color-grass: var(--grass);
+  --color-dirt: var(--dirt);
   --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
   color-scheme: light;
 }
 
@@ -42,9 +67,9 @@ html {
 }
 
 body {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body), "Archivo", "Helvetica Neue", sans-serif;
+  font-family: var(--font-body), "Figtree", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -59,99 +84,37 @@ body {
   outline-offset: 3px;
 }
 
-/* Custom themed scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--cream);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--line);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--navy-soft);
-}
-
-.font-display {
-  font-family: var(--font-display), "Archivo Narrow", "Arial Narrow", sans-serif;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Dynamic animated vendor route on SVG */
-.vendor-path {
-  stroke-dashoffset: 0;
-}
-
-.vendor-arrow {
-  opacity: 1;
-}
-
+/* Seat map: the runner route flows toward the seat */
 @media (prefers-reduced-motion: no-preference) {
-  .vendor-path-animated {
-    stroke-dasharray: 8 12;
-    animation: dash-flow 1.2s linear infinite;
+  .route-flow {
+    animation: route-flow 1s linear infinite;
   }
 
-  .vendor-path-draw {
-    stroke-dashoffset: 1;
-    animation: draw-path 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-  }
-
-  .vendor-arrow-animated {
-    opacity: 0;
-    animation: arrow-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+  .seat-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: seat-pulse 2s ease-in-out infinite;
   }
 }
 
-@keyframes draw-path {
+@keyframes route-flow {
   to {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: -11;
   }
 }
 
-@keyframes dash-flow {
-  to {
-    stroke-dashoffset: -20;
-  }
-}
-
-@keyframes arrow-in {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  to {
-    opacity: 1;
+@keyframes seat-pulse {
+  0%,
+  100% {
     transform: scale(1);
-  }
-}
-
-.seat-beacon {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .seat-beacon-pulse {
-    animation: beacon-pulse 2s ease-in-out infinite;
-  }
-}
-
-@keyframes beacon-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 1;
+    opacity: 0.22;
   }
   50% {
-    transform: scale(1.15);
-    opacity: 0.85;
+    transform: scale(1.35);
+    opacity: 0.1;
   }
 }
