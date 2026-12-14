@@ -1,6 +1,6 @@
+import { Features } from "@/components/Features";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
-import { OperatorLedger } from "@/components/OperatorLedger";
 import { PosStrip } from "@/components/PosStrip";
 import { ReplySection } from "@/components/ReplyFolio";
 import { SeatRouting } from "@/components/SeatRouting";
@@ -17,7 +17,7 @@ export default function Home() {
         <PosStrip />
         <HowItWorks />
         <SeatRouting />
-        <OperatorLedger />
+        <Features />
         <VenuesAppendix />
         <ReplySection />
       </main>
