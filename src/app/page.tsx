@@ -2,8 +2,8 @@ import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { OperatorLedger } from "@/components/OperatorLedger";
 import { PosStrip } from "@/components/PosStrip";
-import { ProductOverview } from "@/components/ProductFolio";
 import { ReplySection } from "@/components/ReplyFolio";
+import { SeatRouting } from "@/components/SeatRouting";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { VenuesAppendix } from "@/components/VenuesAppendix";
@@ -16,7 +16,7 @@ export default function Home() {
         <Hero />
         <PosStrip />
         <HowItWorks />
-        <ProductOverview />
+        <SeatRouting />
         <OperatorLedger />
         <VenuesAppendix />
         <ReplySection />
