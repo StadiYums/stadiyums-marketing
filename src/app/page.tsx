@@ -7,7 +7,7 @@ import { ReplySection } from "@/components/ReplyFolio";
 import { SeatRouting } from "@/components/SeatRouting";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { VenuesAppendix } from "@/components/VenuesAppendix";
+import { Venues } from "@/components/Venues";
 
 export default function Home() {
   return (
@@ -20,7 +20,7 @@ export default function Home() {
         <SeatRouting />
         <Features />
         <Promises />
-        <VenuesAppendix />
+        <Venues />
         <ReplySection />
       </main>
       <SiteFooter />
