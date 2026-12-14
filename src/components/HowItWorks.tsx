@@ -1,109 +1,124 @@
-export function HowItWorks() {
-  const phases = [
-    {
-      step: "01",
-      phase: "STEP 1 · ORDERING",
-      title: "Fans order from their seats.",
-      copy: "Fans scan a QR code at their seat or open your stadium's mobile web link. They select menu items and pay securely using Apple Pay, Google Pay, or a credit card.",
-      features: [
-        "No app download required",
-        "Automatic seat location from QR code",
-        "Live menu availability",
-      ],
-    },
-    {
-      step: "02",
-      phase: "STEP 2 · PREPARATION",
-      title: "Concession staff prepares the order.",
-      copy: "The system sends the order directly to your concession kitchen printers or display screens. Staff members pack the order with an itemized ticket showing section, row, and seat coordinates.",
-      features: [
-        "Prints to existing POS kitchen printers",
-        "Includes seat coordinates on every ticket",
-        "Sorted by concession stand",
-      ],
-    },
-    {
-      step: "03",
-      phase: "STEP 3 · DELIVERY",
-      title: "Stadium runners deliver to the seat.",
-      copy: "Concourse runners view orders on handheld devices with direct aisle routing. Runners bring food and cold drinks straight to the seat, so fans never leave the game.",
-      features: [
-        "Concourse navigation directions",
-        "Direct seat hand-off confirmation",
-        "Operated by stadium personnel",
-      ],
-    },
-  ];
+import { container, sectionHeading, sectionLead } from "./styles";
 
+function Chips({ items }: { items: string[] }) {
   return (
-    <section id="how-it-works" className="border-b border-line bg-navy text-cream" aria-labelledby="how-heading">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-20">
-        {/* Section Header */}
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2
-              id="how-heading"
-              className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[0.95] tracking-tight text-cream"
-            >
-              How In-Seat Fulfillment Operates.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-[color:var(--muted-on-navy)]">
-            A software layer connecting fan smartphones, concession kitchens, and concourse runners.
-          </p>
-        </div>
+    <ul className="mt-5 flex flex-wrap gap-1.5 text-[13px] font-semibold text-navy">
+      {items.map((item) => (
+        <li key={item} className="rounded-full bg-surface px-3 py-1.5">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-        {/* 3-Phase Cards */}
-        <div className="mt-14 space-y-6">
-          {phases.map((item) => (
-            <article
-              key={item.step}
-              className="border border-cream/20 bg-navy-2 p-6 transition-colors hover:border-cream/40 sm:p-8"
-            >
-              <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-                {/* Step Indicator */}
-                <div className="lg:col-span-4">
-                  <div className="flex items-center gap-3">
-                    <span className="bg-orange px-2.5 py-1 font-display text-xs font-bold uppercase tracking-widest text-navy">
-                      {item.step}
-                    </span>
-                    <span className="font-display text-[11px] font-bold uppercase tracking-[0.16em] text-orange">
-                      {item.phase}
-                    </span>
-                  </div>
-                  <h3 className="font-display mt-4 text-xl font-bold tracking-tight text-cream sm:text-2xl">
-                    {item.title}
-                  </h3>
-                </div>
+function Arrow() {
+  return (
+    <div aria-hidden="true" className="flex items-center justify-center text-3xl font-extrabold text-orange lg:px-1">
+      <span className="rotate-90 lg:rotate-0">→</span>
+    </div>
+  );
+}
 
-                {/* Narrative Copy */}
-                <div className="lg:col-span-4">
-                  <p className="text-base leading-relaxed text-[color:var(--muted-on-navy)]">
-                    {item.copy}
-                  </p>
-                </div>
+const cardClass = "flex min-w-0 flex-col overflow-hidden rounded-[28px] border border-line";
+const stageClass = "flex h-60 items-center justify-center p-7";
 
-                {/* Key Capabilities */}
-                <div className="border-t border-cream/15 pt-4 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                  <p className="font-display text-xs font-semibold uppercase tracking-wider text-cream/70 mb-3">
-                    Key Features:
-                  </p>
-                  <ul className="space-y-2 text-xs text-[color:var(--muted-on-navy)]">
-                    {item.features.map((feat) => (
-                      <li key={feat} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-orange shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+export function HowItWorks() {
+  return (
+    <section id="how-it-works" aria-labelledby="how-heading" className="py-20 sm:py-28">
+      <div className={container}>
+        <h2 id="how-heading" className={`${sectionHeading} max-w-[48rem]`}>
+          One order. Three screens. Zero lines.
+        </h2>
+        <p className={`${sectionLead} mt-5 max-w-[38rem]`}>
+          StadiYums connects fan phones, your concession kitchens and your concourse runners in one software layer.
+        </p>
+
+        <div className="mt-14 grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <article className={cardClass}>
+            <div className={`${stageClass} bg-orange-tint`} aria-hidden="true">
+              <div className="w-full max-w-[260px] rounded-[18px] bg-paper p-4 shadow-[0_16px_32px_-18px_rgba(11,29,51,0.35)]">
+                <p className="text-xs font-semibold text-muted">Seat found from QR code</p>
+                <p className="mt-1 font-extrabold text-navy">Sec 108 · Row G · Seat 12</p>
+                <p className="mt-3 flex justify-between text-[13px] font-semibold text-navy">
+                  <span>Total</span>
+                  <span>$34.00</span>
+                </p>
+                <p className="mt-3 rounded-[10px] bg-navy p-2.5 text-center text-[13px] font-bold text-white">
+                  Pay with Apple Pay
+                </p>
+              </div>
+            </div>
+            <div className="p-7">
+              <h3 className="text-2xl font-extrabold tracking-[-0.03em] text-navy">Fans order from their seat</h3>
+              <p className="mt-2.5 leading-relaxed text-muted">
+                Scan the code on the seat or open your stadium&apos;s link, pick from the menu, pay with Apple Pay,
+                Google Pay or card.
+              </p>
+              <Chips items={["No app download", "Seat auto-detected", "Live menu"]} />
+            </div>
+          </article>
+
+          <Arrow />
+
+          <article className={cardClass}>
+            <div className={`${stageClass} bg-surface`} aria-hidden="true">
+              <div className="w-full max-w-[260px] rounded-md bg-paper p-4 font-mono text-navy shadow-[0_16px_32px_-18px_rgba(11,29,51,0.35)]">
+                <p className="flex justify-between text-[11px] font-bold">
+                  <span>STAND 4</span>
+                  <span>#4829</span>
+                </p>
+                <p className="mt-2 text-2xl font-bold">108 · G · 12</p>
+                <div className="mt-2 border-t-[1.5px] border-dashed border-navy pt-2 text-[11px] leading-[1.7]">
+                  <p>1× Loaded nachos</p>
+                  <p>2× Craft soda</p>
+                  <p>1× Churro bag</p>
                 </div>
               </div>
-            </article>
-          ))}
+            </div>
+            <div className="p-7">
+              <h3 className="text-2xl font-extrabold tracking-[-0.03em] text-navy">Your kitchen gets the ticket</h3>
+              <p className="mt-2.5 leading-relaxed text-muted">
+                Orders print on the kitchen printers you already have, or show on your display screens, with the
+                seat on every ticket.
+              </p>
+              <Chips items={["Existing printers", "Seat on every ticket", "Sorted by stand"]} />
+            </div>
+          </article>
+
+          <Arrow />
+
+          <article className={cardClass}>
+            <div className={`${stageClass} bg-navy`} aria-hidden="true">
+              <div className="flex w-full max-w-[260px] flex-col gap-2 text-white">
+                <div className="flex items-center justify-between rounded-xl bg-orange px-3.5 py-3 text-navy">
+                  <div>
+                    <p className="font-mono text-[15px] font-bold">108 · G · 12</p>
+                    <p className="mt-0.5 text-[11px] font-semibold">4 items · Stand 4</p>
+                  </div>
+                  <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-extrabold">Picked up</span>
+                </div>
+                <div className="flex justify-between rounded-xl bg-navy-2 px-3.5 py-3">
+                  <span className="font-mono text-sm font-bold">116 · M · 18</span>
+                  <span className="text-[11px] text-on-navy">2 items</span>
+                </div>
+                <div className="flex justify-between rounded-xl bg-navy-2 px-3.5 py-3">
+                  <span className="font-mono text-sm font-bold">14 · C · 4</span>
+                  <span className="text-[11px] text-on-navy">1 item</span>
+                </div>
+              </div>
+            </div>
+            <div className="p-7">
+              <h3 className="text-2xl font-extrabold tracking-[-0.03em] text-navy">Your runners deliver it</h3>
+              <p className="mt-2.5 leading-relaxed text-muted">
+                Runners see a live queue with aisle directions and hand off food and cold drinks right at the seat.
+                Fans never miss a pitch.
+              </p>
+              <Chips items={["Aisle directions", "Hand-off confirmation", "Your staff"]} />
+            </div>
+          </article>
         </div>
       </div>
     </section>
   );
 }
-
-

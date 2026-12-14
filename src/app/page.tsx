@@ -15,8 +15,8 @@ export default function Home() {
       <main id="main">
         <Hero />
         <PosStrip />
-        <ProductOverview />
         <HowItWorks />
+        <ProductOverview />
         <OperatorLedger />
         <VenuesAppendix />
         <ReplySection />
